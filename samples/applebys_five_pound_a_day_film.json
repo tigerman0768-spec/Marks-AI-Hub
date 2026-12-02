@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "projectId": "applebys-five-pound-a-day",
+  "brand": {
+    "name": "Applebys",
+    "tagline": "Smarter Money. Better Living.",
+    "palette": {
+      "primary": "#123B32",
+      "cream": "#F5F0E4",
+      "gold": "#C6A45A"
+    },
+    "endCardDurationSeconds": 3
+  },
+  "film": {
+    "title": "The £5-a-Day Savings Challenge",
+    "topic": "A simple daily savings habit",
+    "platform": "Facebook Reels",
+    "aspectRatio": "9:16",
+    "targetDurationSeconds": 30,
+    "language": "en-GB",
+    "tone": "warm, encouraging, practical",
+    "musicDirection": "gentle upbeat acoustic instrumental; use licensed, royalty-free or user-supplied audio",
+    "callToAction": "What small change could you make this week?"
+  },
+  "factChecks": [
+    {
+      "claim": "Saving £5 every day for 365 days totals £1,825.",
+      "calculation": "5 * 365 = 1825",
+      "assumption": "The full £5 is saved every day for 365 days.",
+      "approved": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-01",
+      "durationSeconds": 5,
+      "purpose": "Hook",
+      "visualPrompt": "Vertical cinematic close-up in a realistic British home: a person places a few pound coins beside a takeaway coffee and small everyday purchases on a kitchen counter; natural morning light, tasteful neutral styling, no readable brand names, no text in image.",
+      "camera": "Slow gentle push-in, shallow depth of field.",
+      "voiceover": "What could putting aside just five pounds a day add up to?",
+      "caption": "WHAT COULD £5 A DAY BECOME?",
+      "transition": "Soft cut"
+    },
+    {
+      "id": "scene-02",
+      "durationSeconds": 6,
+      "purpose": "Relatable choice",
+      "visualPrompt": "Same person pauses before an optional small purchase, then calmly chooses to put a five-pound note into a simple savings jar at home; realistic hands and money, warm natural light, vertical composition.",
+      "camera": "Medium close-up, gentle pan from purchase to savings jar.",
+      "voiceover": "Instead of spending that five pounds, imagine choosing to save it.",
+      "caption": "ONE SMALL DAILY CHOICE",
+      "transition": "Match cut to jar"
+    },
+    {
+      "id": "scene-03",
+      "durationSeconds": 6,
+      "purpose": "Show habit building",
+      "visualPrompt": "A sequence of close-up shots of coins and notes being added to the same clear savings jar on different days; subtle changes in daylight suggest time passing; consistent home setting, premium documentary realism.",
+      "camera": "Locked-off jar shot with smooth time-passing edits.",
+      "voiceover": "A little at a time, your savings jar could begin to grow.",
+      "caption": "£5 • EVERY DAY",
+      "transition": "Gentle dissolve"
+    },
+    {
+      "id": "scene-04",
+      "durationSeconds": 7,
+      "purpose": "Reveal the maths",
+      "visualPrompt": "The savings jar is now fuller, beside a simple calendar with pages turning through a year; elegant cinematic close-up, no generated text or numbers, leave clean negative space for editor-added typography.",
+      "camera": "Slow pull back, stable and uncluttered.",
+      "voiceover": "Save five pounds every day for a full 365 days, and the total would be one thousand eight hundred and twenty-five pounds.",
+      "caption": "£5 × 365 DAYS = £1,825",
+      "transition": "Fade to brand card"
+    },
+    {
+      "id": "scene-05",
+      "durationSeconds": 6,
+      "purpose": "Call to action and branding",
+      "visualPrompt": "Premium dark forest-green background with subtle cream and restrained gold accents, elegant soft lighting, uncluttered vertical brand end card; leave typography and logo placement to the app overlay.",
+      "camera": "Static end card.",
+      "voiceover": "It's only an example, and every budget is different. What small change could you make this week? Applebys. Smarter Money. Better Living.",
+      "caption": "WHAT SMALL CHANGE COULD YOU MAKE?\nAPPLEBYS — SMARTER MONEY. BETTER LIVING.",
+      "transition": "End"
+    }
+  ],
+  "renderRequirements": {
+    "captionsBurnedIn": true,
+    "voiceoverLanguage": "en-GB",
+    "preserveSceneOrder": true,
+    "validateActualDuration": true,
+    "validateVideoStreamWithFfprobe": true,
+    "playbackCheckRequired": true,
+    "gallerySaveRequiresUserPermission": true
+  },
+  "disclaimer": "Illustrative calculation only. It assumes £5 is saved every day for 365 days; it is not a promise that everyone can afford to save this amount."
+}
