@@ -1,0 +1,31 @@
+name: Applebys Flutter Archive Source Audit
+
+on:
+  push:
+    branches:
+      - feature/applebys-money-films
+    paths:
+      - 'Mark_s_AI_v2590_BUILD_FIX_2.zip'
+      - 'tools/audit_flutter_archive.py'
+      - '.github/workflows/applebys-flutter-source-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit archived Flutter source without modifying it
+        run: |
+          set -euo pipefail
+          python3 tools/audit_flutter_archive.py
+      - name: Upload source audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: Applebys-Flutter-Source-Audit
+          path: audit/
+          if-no-files-found: error
+          retention-days: 30
