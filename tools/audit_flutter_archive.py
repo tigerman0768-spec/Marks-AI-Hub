@@ -9,7 +9,7 @@ out = Path("audit")
 out.mkdir(exist_ok=True)
 with ZipFile(archive) as z:
     names = z.namelist()
-    dart = [n for n in names if n.endswith(".dart") and "/lib/" in n]
+    dart = [n for n in names if n.endswith(".dart") and "/lib/" in f"/{n}"]
     (out / "DART_FILE_INDEX.txt").write_text("\n".join(sorted(dart)) + "\n")
     wanted = []
     terms = ("main.dart", "film_creator", "film_library", "project_dashboard",
