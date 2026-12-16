@@ -36,7 +36,7 @@ import java.io.FileInputStream
 import java.security.MessageDigest
 
 /**
- * Local-only model pack diagnostics. This does NOT load or execute model weights.
+ * Local-only model pack diagnostics. This does not load or run a model; it does not execute model weights.
  * Paths are restricted to the app-private files directory.
  */
 object OfflineModelPackBridge {{
