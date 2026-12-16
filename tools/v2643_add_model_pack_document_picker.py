@@ -16,6 +16,7 @@ if "pickAndImportModelPack" not in bs:
     bs=bs.replace("fun register(messenger: BinaryMessenger, context: Context)", "fun register(messenger: BinaryMessenger, activity: Activity)",1)
     bs=bs.replace("MethodChannel(messenger, CHANNEL).setMethodCallHandler", "MethodChannel(messenger, CHANNEL).setMethodCallHandler",1)
     bs=bs.replace('"getCapabilities" -> result.success(capabilities(context))','"getCapabilities" -> result.success(capabilities(activity.applicationContext))',1)
+    bs=bs.replace("verifyFile(context, relative, expected)", "verifyFile(activity.applicationContext, relative, expected)",1)
     needle='"verifyModelFile" -> {'
     insert='''"pickAndImportModelPack" -> {
                     if (pendingImport != null) result.error("IMPORT_IN_PROGRESS", "A model-pack import is already open", null)
