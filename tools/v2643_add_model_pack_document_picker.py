@@ -14,7 +14,7 @@ bs=bridge.read_text(encoding="utf-8")
 if "pickAndImportModelPack" not in bs:
     bs=bs.replace("import android.content.Context", "import android.app.Activity\nimport android.content.Context\nimport android.content.Intent",1)
     bs=bs.replace("fun register(messenger: BinaryMessenger, context: Context)", "fun register(messenger: BinaryMessenger, activity: Activity)",1)
-    bs=bs.replace("MethodChannel(messenger, CHANNEL).setMethodCallHandler", "var pendingImport: MethodChannel.Result? = null\n        MethodChannel(messenger, CHANNEL).setMethodCallHandler",1)
+    bs=bs.replace("MethodChannel(messenger, CHANNEL).setMethodCallHandler", "MethodChannel(messenger, CHANNEL).setMethodCallHandler",1)
     bs=bs.replace('"getCapabilities" -> result.success(capabilities(context))','"getCapabilities" -> result.success(capabilities(activity.applicationContext))',1)
     needle='"verifyModelFile" -> {'
     insert='''"pickAndImportModelPack" -> {
