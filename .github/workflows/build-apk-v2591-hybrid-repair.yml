@@ -53,6 +53,8 @@ on:
       - 'tools/v2640_add_offline_model_pack_bridge.py'
       - 'tools/v2641_validate_model_pack_archive.py'
       - 'tools/test_v2641_validate_model_pack_archive.py'
+      - 'tools/v2642_add_native_model_pack_importer.py'
+      - 'tools/test_v2642_native_model_pack_importer.py'
       - 'tools/test_v2640_offline_model_pack_bridge.py'
       - 'tools/emulator_smoke_test.py'
       - 'tools/emulator_find_film_entry.py'
@@ -112,6 +114,12 @@ jobs:
 
       - name: Validate offline model-pack bridge source
         run: python3 tools/test_v2640_offline_model_pack_bridge.py
+
+      - name: Install native offline model-pack importer
+        run: python3 tools/v2642_add_native_model_pack_importer.py
+
+      - name: Validate native offline model-pack importer
+        run: python3 tools/test_v2642_native_model_pack_importer.py
 
       - uses: actions/setup-java@v5
         with:
