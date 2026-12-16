@@ -113,6 +113,15 @@ jobs:
           test -f app/pubspec.yaml
           test -f app/lib/main.dart
 
+      - name: Diagnose Android source layout
+        run: |
+          echo "Android directory:"
+          find app/android -maxdepth 7 -type f 2>/dev/null | sort | head -200 || true
+          echo "MainActivity candidates:"
+          find app -type f \\( -name 'MainActivity.kt' -o -name 'MainActivity.java' \\) -print || true
+          echo "Android manifests:"
+          find app -type f -name AndroidManifest.xml -print || true
+
       - name: Install offline model-pack diagnostics bridge
         run: python3 tools/v2640_add_offline_model_pack_bridge.py
 
