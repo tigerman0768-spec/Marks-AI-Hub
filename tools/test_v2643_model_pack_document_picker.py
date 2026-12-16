@@ -11,6 +11,7 @@ checks={
  "handles cancellation":"IMPORT_CANCELLED" in p,
  "routes selected URI through validated installer":"OfflineModelPackInstaller.install" in p,
  "wires Flutter activity result callback":"OfflineModelPackBridge.handleActivityResult" in p,
+ "preserves existing SHA verification context":"verifyFile(activity.applicationContext, relative, expected)" in p,
  "exposes one-tap Dart method":"pickAndImportModelPack()" in p,
  "does not enable inference":"inferenceReady" not in p,
 }
