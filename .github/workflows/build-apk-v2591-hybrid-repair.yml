@@ -131,7 +131,8 @@ jobs:
             flutter create --platforms=android --org com.markai --project-name marks_ai .
           fi
           test -f android/app/src/main/AndroidManifest.xml
-          find android/app/src/main -type f \\( -name 'MainActivity.kt' -o -name 'MainActivity.java' \\) -print
+          find android/app/src/main -type f -name 'MainActivity.kt' -print
+          find android/app/src/main -type f -name 'MainActivity.java' -print
 
       - name: Diagnose Android source layout
         run: |
