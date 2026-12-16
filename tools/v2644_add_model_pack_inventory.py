@@ -3,7 +3,7 @@
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/"app"; ANDROID=APP/"android"; LIB=APP/"lib"
-mains=list((ANDROID/"app"/"src"/"main").rglob("MainActivity.kt"))
+mains=list(APP.rglob("MainActivity.kt"))
 if len(mains)!=1: raise SystemExit("Expected exactly one Kotlin MainActivity")
 bridge=mains[0].parent/"OfflineModelPackBridge.kt"
 if not bridge.is_file(): raise SystemExit("Offline model bridge missing")
