@@ -10,7 +10,7 @@ ANDROID = APP / "android"
 if not (LIB / "main.dart").is_file():
     raise SystemExit("Flutter app/lib/main.dart is missing")
 
-candidates = list((ANDROID / "app" / "src" / "main").rglob("MainActivity.kt")) + list((ANDROID / "app" / "src" / "main").rglob("MainActivity.java"))
+candidates = list(APP.rglob("MainActivity.kt")) + list(APP.rglob("MainActivity.java"))
 if len(candidates) != 1:
     raise SystemExit(f"Expected exactly one Android MainActivity source; found {len(candidates)}")
 main = candidates[0]
