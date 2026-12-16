@@ -129,11 +129,20 @@ if "OfflineModelPackBridge.register(" not in source:
             raise SystemExit("Could not find end of existing configureFlutterEngine method")
         source = source[:cursor-1] + "\n        " + registration + "\n    " + source[cursor-1:]
     else:
-        pos = source.rfind("}")
-        if pos < 0:
-            raise SystemExit("MainActivity class closing brace not found")
         hook = "\n    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {\n        super.configureFlutterEngine(flutterEngine)\n        " + registration + "\n    }\n"
-        source = source[:pos] + hook + source[pos:]
+        # Flutter's generated minimal Kotlin activity is often an expression-
+        # body-free declaration with no braces: class MainActivity : FlutterActivity()
+        # Turn that exact scaffold into a class body instead of treating the
+        # final ')' as a missing class brace.
+        declaration = re.search(r"(^[ \\t]*class\\s+MainActivity\\s*:\\s*FlutterActivity\\s*\\(\\s*\\)\\s*)$", source, re.M)
+        if declaration:
+            source = source[:declaration.start()] + declaration.group(1) + " {\\n" + hook + "}\\n" + source[declaration.end():]
+        else:
+            class_start = re.search(r"\\bclass\\s+MainActivity\\b", source)
+            pos = source.rfind("}")
+            if class_start is None or pos < class_start.end():
+                raise SystemExit("MainActivity class body not found; refusing to append bridge outside the class")
+            source = source[:pos] + hook + source[pos:]
     main.write_text(source, encoding="utf-8")
 
 dart = r'''import 'package:flutter/services.dart';
