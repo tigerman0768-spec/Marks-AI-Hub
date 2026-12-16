@@ -39,3 +39,5 @@ Retry v2604 release APK build after stale workflow run 39176321873; inspect rele
 Retry Android scaffold after removing the over-escaped find expression; commit 3f8773a79e2ec7681b4ad572d8cb4d8f1a854be0.
 
 Handle Flutter's generated minimal Kotlin MainActivity declaration without a brace body; commit 6892b20c8a6610e3cdcaff14f6cb7076faa991d3.
+
+Re-trigger after Kotlin bridge patch refinement at 6892b20c8a6610e3cdcaff14f6cb7076faa991d3.
