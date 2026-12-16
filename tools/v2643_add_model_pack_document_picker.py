@@ -5,7 +5,7 @@ import re
 
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/"app"; LIB=APP/"lib"; ANDROID=APP/"android"
-mains=list((ANDROID/"app"/"src"/"main").rglob("MainActivity.kt"))
+mains=list(APP.rglob("MainActivity.kt"))
 if len(mains)!=1: raise SystemExit("Expected exactly one Kotlin MainActivity")
 main=mains[0]; source=main.read_text(encoding="utf-8")
 bridge=main.parent/"OfflineModelPackBridge.kt"
