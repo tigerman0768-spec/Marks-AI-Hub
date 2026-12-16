@@ -138,7 +138,8 @@ jobs:
           echo "Android directory:"
           find app/android -maxdepth 7 -type f 2>/dev/null | sort | head -200 || true
           echo "MainActivity candidates:"
-          find app -type f \\( -name 'MainActivity.kt' -o -name 'MainActivity.java' \\) -print || true
+          find app -type f -name 'MainActivity.kt' -print || true
+          find app -type f -name 'MainActivity.java' -print || true
           echo "Android manifests:"
           find app -type f -name AndroidManifest.xml -print || true
 
