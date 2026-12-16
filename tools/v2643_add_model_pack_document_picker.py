@@ -58,7 +58,7 @@ if "pickAndImportModelPack" not in bs:
 '''
     # Keep context/ resolver references set by register.
     bs=bs[:pos]+extra+bs[pos:]
-    bs=bs.replace("private const val CHANNEL = \"marks_ai/offline_models\"", "private const val CHANNEL = \"marks_ai/offline_models\"\n    private var activityContext: Context? = null\n    private var activityResolver: android.content.ContentResolver? = null",1)
+    bs=bs.replace("private const val CHANNEL = \"marks_ai/offline_models\"", "private const val CHANNEL = \"marks_ai/offline_models\"\n    private var pendingImport: MethodChannel.Result? = null\n    private var activityContext: Context? = null\n    private var activityResolver: android.content.ContentResolver? = null",1)
     bs=bs.replace("fun register(messenger: BinaryMessenger, activity: Activity) {", "fun register(messenger: BinaryMessenger, activity: Activity) {\n        activityContext = activity.applicationContext\n        activityResolver = activity.contentResolver",1)
     bridge.write_text(bs,encoding="utf-8")
 # Wire MainActivity to pass Activity and deliver picker result.
