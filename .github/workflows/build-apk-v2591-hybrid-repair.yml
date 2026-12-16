@@ -57,6 +57,8 @@ on:
       - 'tools/test_v2642_native_model_pack_importer.py'
       - 'tools/v2643_add_model_pack_document_picker.py'
       - 'tools/test_v2643_model_pack_document_picker.py'
+      - 'tools/v2644_add_model_pack_inventory.py'
+      - 'tools/test_v2644_model_pack_inventory.py'
       - 'tools/test_v2640_offline_model_pack_bridge.py'
       - 'tools/emulator_smoke_test.py'
       - 'tools/emulator_find_film_entry.py'
@@ -128,6 +130,12 @@ jobs:
 
       - name: Validate Android model-pack document picker
         run: python3 tools/test_v2643_model_pack_document_picker.py
+
+      - name: Add offline installed model-pack inventory
+        run: python3 tools/v2644_add_model_pack_inventory.py
+
+      - name: Validate offline installed model-pack inventory
+        run: python3 tools/test_v2644_model_pack_inventory.py
 
       - uses: actions/setup-java@v5
         with:
