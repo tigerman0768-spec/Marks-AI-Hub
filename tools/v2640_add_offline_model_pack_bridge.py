@@ -134,11 +134,11 @@ if "OfflineModelPackBridge.register(" not in source:
         # body-free declaration with no braces: class MainActivity : FlutterActivity()
         # Turn that exact scaffold into a class body instead of treating the
         # final ')' as a missing class brace.
-        declaration = re.search(r"(^[ \\t]*class\\s+MainActivity\\s*:\\s*FlutterActivity\\s*\\(\\s*\\)\\s*)$", source, re.M)
+        declaration = re.search(r"(^[ \t]*class\s+MainActivity\s*:\s*FlutterActivity\s*\(\s*\)\s*)$", source, re.M)
         if declaration:
-            source = source[:declaration.start()] + declaration.group(1) + " {\\n" + hook + "}\\n" + source[declaration.end():]
+            source = source[:declaration.start()] + declaration.group(1) + " {\n" + hook + "}\n" + source[declaration.end():]
         else:
-            class_start = re.search(r"\\bclass\\s+MainActivity\\b", source)
+            class_start = re.search(r"\bclass\s+MainActivity\b", source)
             pos = source.rfind("}")
             if class_start is None or pos < class_start.end():
                 raise SystemExit("MainActivity class body not found; refusing to append bridge outside the class")
