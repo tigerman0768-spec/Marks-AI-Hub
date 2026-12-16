@@ -17,8 +17,9 @@ class PackValidationError(ValueError):
 def _safe_path(name: str) -> str:
     if not name or "\\" in name or name.startswith("/") or re.match(r"^[A-Za-z]:", name):
         raise PackValidationError(f"Unsafe archive path: {name!r}")
-    p = PurePosixPath(name)
-    if any(part in ("", ".", "..") for part in p.parts) or name.endswith("/"):
+    normalized = name[:-1] if name.endswith("/") else name
+    p = PurePosixPath(normalized)
+    if not normalized or any(part in ("", ".", "..") for part in p.parts):
         raise PackValidationError(f"Unsafe archive path: {name!r}")
     return str(p)
 
