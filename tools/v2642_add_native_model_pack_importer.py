@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/"app"; ANDROID=APP/"android"; LIB=APP/"lib"
-mains=list((ANDROID/"app"/"src"/"main").rglob("MainActivity.kt"))
+mains=list(APP.rglob("MainActivity.kt"))
 if len(mains)!=1: raise SystemExit("Expected exactly one Kotlin MainActivity")
 main=mains[0]; bridge=main.parent/"OfflineModelPackBridge.kt"
 if not bridge.is_file(): raise SystemExit("Run v2640 bridge installer first")
