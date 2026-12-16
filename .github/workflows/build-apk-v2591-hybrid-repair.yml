@@ -51,6 +51,8 @@ on:
       - 'docs/OFFLINE_RUNTIME_SELECTION.md'
       - 'tools/test_offline_runtime_selection.py'
       - 'tools/v2640_add_offline_model_pack_bridge.py'
+      - 'tools/v2641_validate_model_pack_archive.py'
+      - 'tools/test_v2641_validate_model_pack_archive.py'
       - 'tools/test_v2640_offline_model_pack_bridge.py'
       - 'tools/emulator_smoke_test.py'
       - 'tools/emulator_find_film_entry.py'
