@@ -10,12 +10,13 @@ if not bridge.is_file(): raise SystemExit("Offline model bridge missing")
 s=bridge.read_text(encoding="utf-8")
 if '"listInstalledModelPacks"' not in s:
     needle='"getCapabilities" -> result.success(capabilities(activity.applicationContext))'
+    if needle not in s: needle='"getCapabilities" -> result.success(capabilities(appContext))'
     if needle not in s: raise SystemExit("Capability dispatcher insertion point missing")
     s=s.replace(needle,needle+'\n                "listInstalledModelPacks" -> result.success(listInstalledPacks(activity.applicationContext))',1)
     pos=s.rfind("}")
     method="""
-    private fun listInstalledPacks(context: Context): List<Map<String, Any>> {
-        val root = File(context.filesDir, "offline-model-packs").canonicalFile
+    private fun listInstalledPacks(appContext: Context): List<Map<String, Any>> {
+        val root = File(appContext.filesDir, "offline-model-packs").canonicalFile
         if (!root.exists()) return emptyList()
         require(root.isDirectory) { "Model-pack storage is not a directory" }
         return root.listFiles()?.filter { it.isDirectory && !it.name.startsWith(".") }?.mapNotNull { folder ->
