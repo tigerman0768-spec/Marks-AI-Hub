@@ -45,3 +45,5 @@ Re-trigger after Kotlin bridge patch refinement at 6892b20c8a6610e3cdcaff14f6cb7
 Retry bridge disclaimer regression fix 4e42b801fc9c12f66989afea2065bf804e819058.
 
 NDK 28.2.13676358 install retry checkpoint 2026-12-17.
+
+Fix Kotlin context keyword collision in offline model-pack bridge and importer; rebuild v2604 APK.
