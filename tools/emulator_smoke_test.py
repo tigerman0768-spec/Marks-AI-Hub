@@ -117,15 +117,15 @@ def main():
         raise RuntimeError("APK install failed after 3 attempts: " + str(install_error))
     mark_phase("starting_activity")
     # A Flutter cold start can take longer than ActivityManager's default wait.
-    run(["adb", "shell", "am", "start", "-n", "com.marksai.app/.MainActivity"], timeout=25)
+    run(["adb", "shell", "am", "start", "-n", "com.markai.marks_ai/.MainActivity"], timeout=25)
     mark_phase("activity_started; waiting_for_flutter")
     time.sleep(25)
     mark_phase("checking_process")
     LOG.write_text(run(["adb", "logcat", "-d", "-t", "8000"], check=False, capture=True), encoding="utf-8")
-    if not run(["adb", "shell", "pidof", "com.marksai.app"], check=False, capture=True).strip():
+    if not run(["adb", "shell", "pidof", "com.markai.marks_ai"], check=False, capture=True).strip():
         raise RuntimeError("App process is not running after launch")
     log = LOG.read_text(encoding="utf-8", errors="replace")
-    if "FATAL EXCEPTION" in log or "Process: com.marksai.app" in log:
+    if "FATAL EXCEPTION" in log or "Process: com.markai.marks_ai" in log:
         raise RuntimeError("Android crash signature detected after launch")
     # The Android 16 CI emulator has intermittently displayed its own
     # "Process system isn't responding" dialog over the app during first boot.
@@ -167,7 +167,7 @@ def main():
                             x1, y1, x2, y2 = map(int, bounds.groups())
                             run(["adb", "shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2)], check=False, timeout=15)
                     time.sleep(8)
-                    if not run(["adb", "shell", "pidof", "com.marksai.app"], check=False, capture=True).strip():
+                    if not run(["adb", "shell", "pidof", "com.markai.marks_ai"], check=False, capture=True).strip():
                         raise RuntimeError("App process died while recovering from Android system ANR overlay")
                     continue
                 if any(p in ui for p in film_phrases):
@@ -198,10 +198,10 @@ def main():
     run(["adb", "shell", "screencap", "-p", "/sdcard/marks-ai-film-screen.png"], timeout=20)
     run(["adb", "pull", "/sdcard/marks-ai-film-screen.png", str(OUT / "emulator-film-creator-screen.png")], timeout=20)
     LOG.write_text(run(["adb", "logcat", "-d", "-t", "8000"], check=False, capture=True), encoding="utf-8")
-    if not run(["adb", "shell", "pidof", "com.marksai.app"], check=False, capture=True).strip():
+    if not run(["adb", "shell", "pidof", "com.markai.marks_ai"], check=False, capture=True).strip():
         raise RuntimeError("App process died after tapping film creation")
     log = LOG.read_text(encoding="utf-8", errors="replace")
-    if "FATAL EXCEPTION" in log or "Process: com.marksai.app" in log:
+    if "FATAL EXCEPTION" in log or "Process: com.markai.marks_ai" in log:
         raise RuntimeError("Android crash signature detected after tapping film creation")
     if before.read_bytes() == film_ui.read_bytes():
         raise RuntimeError("Film-creation tap did not change accessible UI")
@@ -479,7 +479,7 @@ def main():
             break
         if "video generation failed:" in final_ui or "mp4 encoding failed" in final_ui:
             raise RuntimeError("Local MP4 render failed: " + final_ui[-1800:].replace("\n", " "))
-        if not run(["adb", "shell", "pidof", "com.marksai.app"], check=False, capture=True).strip():
+        if not run(["adb", "shell", "pidof", "com.markai.marks_ai"], check=False, capture=True).strip():
             raise RuntimeError("App process died while rendering the local MP4")
         # Leave a durable heartbeat and fresh logcat evidence during rendering,
         # so a slow or stalled emulator can be diagnosed without waiting for
@@ -529,10 +529,10 @@ def main():
             # Listing the containing directory is more reliable than asking
             # Android run-as to stat a single absolute path. Then stat the
             # relative file and require a plausible non-empty MP4 size.
-            directory_listing = run(["adb", "shell", "run-as", "com.marksai.app",
+            directory_listing = run(["adb", "shell", "run-as", "com.markai.marks_ai",
                                      "ls", "-la", "app_flutter/mark_ai_local_video"],
                                     check=False, capture=True, timeout=12)
-            file_size_text = run(["adb", "shell", "run-as", "com.marksai.app",
+            file_size_text = run(["adb", "shell", "run-as", "com.markai.marks_ai",
                                   "stat", "-c", "%s", relative_path],
                                  check=False, capture=True, timeout=12).strip()
             try:
@@ -574,7 +574,7 @@ def main():
             "; accessibility UI did not expose the success status within 240s.\n",
             encoding="utf-8")
 
-    if "FATAL EXCEPTION" in log or "Process: com.marksai.app" in log:
+    if "FATAL EXCEPTION" in log or "Process: com.markai.marks_ai" in log:
         raise RuntimeError("Android crash signature detected after local MP4 render")
 
     # Exercise the in-app gallery export when the generated-video screen exposes
@@ -733,7 +733,7 @@ if __name__ == "__main__":
         try:
             diagnostic = LOG.read_text(encoding="utf-8", errors="replace")
             patterns = ("LOCAL_VIDEO_STAGE:", "LOCAL_VIDEO_GENERATION_FAILED:",
-                        "FATAL EXCEPTION", "ANR in", "com.marksai.app")
+                        "FATAL EXCEPTION", "ANR in", "com.markai.marks_ai")
             relevant = [line for line in diagnostic.splitlines()
                         if any(pattern in line for pattern in patterns)]
             print("=== MARKS AI VIDEO RENDER DIAGNOSTICS (last 160 lines) ===", file=sys.stderr)
