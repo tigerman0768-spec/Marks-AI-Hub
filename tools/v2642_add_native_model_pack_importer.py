@@ -15,7 +15,7 @@ if '"importModelPack"' not in src:
     src=src.replace(needle, needle+'''                "importModelPack" -> {
                     val uri = call.argument<String>("contentUri")
                     if (uri.isNullOrBlank()) result.error("INVALID_ARGUMENT", "contentUri is required", null)
-                    else try { result.success(OfflineModelPackInstaller.install(context, android.net.Uri.parse(uri))) }
+                    else try { result.success(OfflineModelPackInstaller.install(appContext, android.net.Uri.parse(uri))) }
                     catch (e: Exception) { result.error("MODEL_IMPORT_FAILED", e.message ?: "Import failed", null) }
                 }
 ''',1)
@@ -38,15 +38,15 @@ object OfflineModelPackInstaller {
     private const val MAX_ENTRIES = 10000
     private const val MAX_MANIFEST = 1024L * 1024L
 
-    fun install(context: Context, uri: Uri): Map<String, Any> {
-        val root = File(context.filesDir, "offline-model-packs").canonicalFile
+    fun install(appContext: Context, uri: Uri): Map<String, Any> {
+        val root = File(appContext.filesDir, "offline-model-packs").canonicalFile
         require(root.exists() || root.mkdirs()) { "Cannot create private model-pack directory" }
         val suffix = System.nanoTime().toString()
         val archive = File(root, ".archive-" + suffix + ".zip")
         val temp = File(root, ".import-" + suffix)
         val staging = File(temp, "payload")
         try {
-            val input = context.contentResolver.openInputStream(uri) ?: error("Cannot open selected archive")
+            val input = appContext.contentResolver.openInputStream(uri) ?: error("Cannot open selected archive")
             input.use { src ->
                 FileOutputStream(archive).use { out ->
                     val buffer = ByteArray(1024 * 1024); var total = 0L
