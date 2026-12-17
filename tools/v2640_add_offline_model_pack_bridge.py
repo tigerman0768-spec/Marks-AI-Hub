@@ -85,7 +85,7 @@ object OfflineModelPackBridge {{
 
     private fun verifyFile(appContext: Context, relativePath: String, expectedSha256: String): Map<String, Any> {{
         require(expectedSha256.matches(Regex("^[a-fA-F0-9]{{64}}$"))) {{ "Expected SHA-256 must contain 64 hexadecimal characters" }}
-        val root = context.filesDir.canonicalFile
+        val root = appContext.filesDir.canonicalFile
         val candidate = File(root, relativePath).canonicalFile
         require(candidate.path.startsWith(root.path + File.separator)) {{ "Model file path escapes app-private storage" }}
         require(candidate.isFile && candidate.canRead()) {{ "Model file is missing or unreadable" }}
