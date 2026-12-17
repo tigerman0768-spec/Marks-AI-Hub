@@ -47,3 +47,5 @@ Retry bridge disclaimer regression fix 4e42b801fc9c12f66989afea2065bf804e819058.
 NDK 28.2.13676358 install retry checkpoint 2026-12-17.
 
 Fix Kotlin context keyword collision in offline model-pack bridge and importer; rebuild v2604 APK.
+
+Repair v2643/v2644 model-pack context dispatcher compatibility; retry APK build.
