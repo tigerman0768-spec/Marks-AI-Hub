@@ -3,7 +3,7 @@
 from pathlib import Path
 p=(Path(__file__).resolve().parents[1]/"tools"/"v2644_add_model_pack_inventory.py").read_text()
 checks={
- "inventory reads app-private storage":'context.filesDir, "offline-model-packs"' in p,
+ "inventory reads app-private storage":'appContext.filesDir, "offline-model-packs"' in p,
  "ignores temporary hidden folders":'!it.name.startsWith(".")' in p,
  "confines each pack to the storage root":"canonical.parentFile != root" in p,
  "reads installed manifest":"manifest.json" in p and "JSONObject(manifestFile.readText" in p,
