@@ -51,3 +51,5 @@ Fix Kotlin context keyword collision in offline model-pack bridge and importer; 
 Repair v2643/v2644 model-pack context dispatcher compatibility; retry APK build.
 
 Update v2644 inventory regression expectation for renamed appContext parameter.
+
+Fix remaining appContext references in generated offline model bridge and inventory; rebuild v2604 APK 2026-12-17T16:43Z.
