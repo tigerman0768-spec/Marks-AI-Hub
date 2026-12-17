@@ -57,3 +57,5 @@ Fix remaining appContext references in generated offline model bridge and invent
 Retry Android emulator smoke test with TCG software CPU acceleration enabled on hosted Linux; preserve verified APK build. 2026-12-17T18:31Z.
 
 Fix v2644 inventory dispatcher scope after v2643 Activity conversion; rebuild release APK 2026-12-17T18:32Z.
+
+Retry v2604 build with corrected emulator package ID com.markai.marks_ai; 2026-12-17T21:02Z.
