@@ -581,6 +581,34 @@ jobs:
             exit 1
           fi
 
+      - name: Install exact NDK required by the JNI Gradle module
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          test -x "$SDKMANAGER"
+          # The app module can use the runner's preinstalled NDK 27, but the
+          # transitive :jni Gradle module explicitly requests NDK 28.2. Install
+          # that exact side-by-side package and reject incomplete/corrupt installs.
+          for attempt in 1 2 3; do
+            if [ -f "$ANDROID_HOME/ndk/28.2.13676358/source.properties" ] && grep -q 'Pkg.Revision = 28.2.13676358' "$ANDROID_HOME/ndk/28.2.13676358/source.properties"; then
+              echo "Required NDK 28.2.13676358 is already installed."
+              exit 0
+            fi
+            rm -rf "$ANDROID_HOME/ndk/28.2.13676358" "$HOME/.android/cache" "$ANDROID_HOME/.temp"
+            yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
+            if "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "ndk;28.2.13676358"; then
+              if [ -f "$ANDROID_HOME/ndk/28.2.13676358/source.properties" ] && grep -q 'Pkg.Revision = 28.2.13676358' "$ANDROID_HOME/ndk/28.2.13676358/source.properties"; then
+                echo "Verified NDK 28.2.13676358 installation."
+                exit 0
+              fi
+            fi
+            echo "NDK install attempt $attempt did not produce a valid package."
+            sleep $((attempt * 10))
+          done
+          echo "Could not install a valid NDK 28.2.13676358 package."
+          exit 1
+
       - name: Pin installed Android NDK to avoid corrupted auto-download
         working-directory: app
         shell: bash
