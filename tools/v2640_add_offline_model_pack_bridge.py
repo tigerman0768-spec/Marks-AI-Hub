@@ -42,10 +42,10 @@ import java.security.MessageDigest
 object OfflineModelPackBridge {{
     private const val CHANNEL = "marks_ai/offline_models"
 
-    fun register(messenger: BinaryMessenger, context: Context) {{
+    fun register(messenger: BinaryMessenger, appContext: Context) {{
         MethodChannel(messenger, CHANNEL).setMethodCallHandler {{ call, result ->
             when (call.method) {{
-                "getCapabilities" -> result.success(capabilities(context))
+                "getCapabilities" -> result.success(capabilities(appContext))
                 "verifyModelFile" -> {{
                     val relative = call.argument<String>("relativePath")
                     val expected = call.argument<String>("expectedSha256")
@@ -53,7 +53,7 @@ object OfflineModelPackBridge {{
                         result.error("INVALID_ARGUMENT", "relativePath and expectedSha256 are required", null)
                     }} else {{
                         try {{
-                            result.success(verifyFile(context, relative, expected))
+                            result.success(verifyFile(appContext, relative, expected))
                         }} catch (e: Exception) {{
                             result.error("MODEL_VERIFY_FAILED", e.message ?: "Model file verification failed", null)
                         }}
@@ -64,11 +64,11 @@ object OfflineModelPackBridge {{
         }}
     }}
 
-    private fun capabilities(context: Context): Map<String, Any> {{
-        val activity = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+    private fun capabilities(appContext: Context): Map<String, Any> {{
+        val activity = appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         val memory = ActivityManager.MemoryInfo()
         activity.getMemoryInfo(memory)
-        val storage = StatFs(context.filesDir.absolutePath)
+        val storage = StatFs(appContext.filesDir.absolutePath)
         return mapOf(
             "androidApi" to Build.VERSION.SDK_INT,
             "deviceModel" to Build.MODEL.orEmpty(),
@@ -83,7 +83,7 @@ object OfflineModelPackBridge {{
         )
     }}
 
-    private fun verifyFile(context: Context, relativePath: String, expectedSha256: String): Map<String, Any> {{
+    private fun verifyFile(appContext: Context, relativePath: String, expectedSha256: String): Map<String, Any> {{
         require(expectedSha256.matches(Regex("^[a-fA-F0-9]{{64}}$"))) {{ "Expected SHA-256 must contain 64 hexadecimal characters" }}
         val root = context.filesDir.canonicalFile
         val candidate = File(root, relativePath).canonicalFile
