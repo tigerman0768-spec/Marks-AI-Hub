@@ -12,7 +12,7 @@ if '"listInstalledModelPacks"' not in s:
     needle='"getCapabilities" -> result.success(capabilities(activity.applicationContext))'
     if needle not in s: needle='"getCapabilities" -> result.success(capabilities(appContext))'
     if needle not in s: raise SystemExit("Capability dispatcher insertion point missing")
-    s=s.replace(needle,needle+'\n                "listInstalledModelPacks" -> result.success(listInstalledPacks(appContext))',1)
+    s=s.replace(needle,needle+'\n                "listInstalledModelPacks" -> result.success(listInstalledPacks(activity.applicationContext))',1)
     pos=s.rfind("}")
     method="""
     private fun listInstalledPacks(appContext: Context): List<Map<String, Any>> {
