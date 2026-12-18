@@ -35,6 +35,8 @@ jobs:
         run: python3 tools/v2646_repair_original_screen_syntax.py
       - name: Repair project screen syntax
         run: python3 tools/v2646_repair_project_screen_syntax.py
+      - name: Apply v2647 remaining widget closure repairs
+        run: python3 tools/v2647_repair_remaining_widget_closures.py
       - name: Resolve original Flutter dependencies
         working-directory: app
         run: flutter pub get
