@@ -1,0 +1,54 @@
+name: Diagnose original Mark's AI Dart screens
+
+on:
+  push:
+    paths:
+      - 'Mark_s_AI_v2590_BUILD_FIX_2.zip'
+      - '.github/workflows/diagnose-original-screens.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          cache: true
+      - name: Extract original source without placeholder replacement
+        run: |
+          rm -rf app report
+          mkdir -p app report
+          unzip -q Mark_s_AI_v2590_BUILD_FIX_2.zip -d app
+          test -f app/pubspec.yaml
+          test -f app/lib/main.dart
+          find app/lib -type f -name '*.dart' | sort > report/original_dart_files.txt
+      - name: Resolve original Flutter dependencies
+        working-directory: app
+        run: flutter pub get
+      - name: Analyze original screens without rewriting them
+        working-directory: app
+        shell: bash
+        run: |
+          set +e
+          dart analyze --format machine lib > ../report/dart_analyze_machine.txt 2>&1
+          echo $? > ../report/dart_analyze_exit_code.txt
+          set -e
+          grep -E '(^|\|)(ERROR|error)(\||:)' ../report/dart_analyze_machine.txt > ../report/analyzer_errors.txt || true
+          grep -E 'PARSE|SYNTACTIC|EXPECTED_TOKEN|MISSING_' ../report/dart_analyze_machine.txt > ../report/parser_errors.txt || true
+          echo "Dart files: $(wc -l < ../report/original_dart_files.txt)"
+          echo "Analyzer error rows: $(wc -l < ../report/analyzer_errors.txt)"
+          echo "Parser error rows: $(wc -l < ../report/parser_errors.txt)"
+          echo "--- Parser errors ---"
+          cat ../report/parser_errors.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marks-ai-original-screen-diagnostics
+          path: report/
+          if-no-files-found: error
