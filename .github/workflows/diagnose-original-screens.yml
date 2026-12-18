@@ -33,7 +33,9 @@ jobs:
         run: python3 tools/v2645_restore_original_screens.py
       - name: Apply second-pass syntax repairs
         run: python3 tools/v2646_repair_original_screen_syntax.py
-      - name: Repair project screen syntax\n        run: python3 tools/v2646_repair_project_screen_syntax.py\n      - name: Resolve original Flutter dependencies
+      - name: Repair project screen syntax
+        run: python3 tools/v2646_repair_project_screen_syntax.py
+      - name: Resolve original Flutter dependencies
         working-directory: app
         run: flutter pub get
       - name: Analyze original screens without rewriting them
