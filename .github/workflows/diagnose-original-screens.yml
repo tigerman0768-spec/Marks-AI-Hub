@@ -31,6 +31,8 @@ jobs:
           find app/lib -type f -name '*.dart' | sort > report/original_dart_files.txt
       - name: Apply targeted original-screen repairs
         run: python3 tools/v2645_restore_original_screens.py
+      - name: Apply second-pass syntax repairs
+        run: python3 tools/v2646_repair_original_screen_syntax.py
       - name: Resolve original Flutter dependencies
         working-directory: app
         run: flutter pub get
