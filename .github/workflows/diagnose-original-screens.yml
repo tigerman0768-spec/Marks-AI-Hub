@@ -23,7 +23,7 @@ jobs:
       - name: Extract original source without placeholder replacement
         run: |
           rm -rf app report
-          mkdir -p app report
+          mkdir -p app report/original_sources
           unzip -q Mark_s_AI_v2590_BUILD_FIX_2.zip -d app
           test -f app/pubspec.yaml
           test -f app/lib/main.dart
@@ -39,8 +39,32 @@ jobs:
           dart analyze --format machine lib > ../report/dart_analyze_machine.txt 2>&1
           echo $? > ../report/dart_analyze_exit_code.txt
           set -e
-          grep -E '(^|\|)(ERROR|error)(\||:)' ../report/dart_analyze_machine.txt > ../report/analyzer_errors.txt || true
+          grep -E '(^|\\|)(ERROR|error)(\\||:)' ../report/dart_analyze_machine.txt > ../report/analyzer_errors.txt || true
           grep -E 'PARSE|SYNTACTIC|EXPECTED_TOKEN|MISSING_' ../report/dart_analyze_machine.txt > ../report/parser_errors.txt || true
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          report = Path("../report")
+          root = Path("lib")
+          copied = set()
+          for line in (report / "parser_errors.txt").read_text().splitlines():
+              fields = line.split("|")
+              if len(fields) < 5:
+                  continue
+              source = Path(fields[3])
+              marker = "/app/lib/"
+              raw = str(source)
+              if marker not in raw:
+                  continue
+              relative = raw.split(marker, 1)[1]
+              src = root / relative
+              if src.is_file() and relative not in copied:
+                  dst = report / "original_sources" / relative
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dst)
+                  copied.add(relative)
+          print(f"Collected {len(copied)} original affected Dart files")
+          PY
           echo "Dart files: $(wc -l < ../report/original_dart_files.txt)"
           echo "Analyzer error rows: $(wc -l < ../report/analyzer_errors.txt)"
           echo "Parser error rows: $(wc -l < ../report/parser_errors.txt)"
