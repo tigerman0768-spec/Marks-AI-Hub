@@ -1,1 +1,1 @@
-Rerun after fixing diagnostic workflow YAML syntax.
+Rerun original screen diagnostics with the v2646 project syntax repair and corrected export title interpolation.
