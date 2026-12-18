@@ -1,1 +1,1 @@
-Rerun project screen syntax repairs after workflow correction.
+Rerun after fixing diagnostic workflow YAML syntax.
