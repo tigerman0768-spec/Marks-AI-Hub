@@ -1,1 +1,1 @@
-Run v2647 closure repairs and analyze original source.
+Run v2648 syntax repairs against the untouched original screens.
