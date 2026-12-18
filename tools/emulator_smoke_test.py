@@ -509,7 +509,7 @@ def main():
     ui_verified = ("verified: mp4 created and decoded successfully" in final_ui
                    or "video created and verified" in final_ui)
     if not ui_verified:
-        paths = re.findall(r"LOCAL_VIDEO_STAGE: mpeg4_encode_started output=(/data/user/0/com\.marksai\.app/app_flutter/mark_ai_local_video/[^\s]+\.mp4)", log)
+        paths = re.findall(r"LOCAL_VIDEO_STAGE: mpeg4_encode_started output=(/data/user/0/com\.markai\.marks_ai/app_flutter/mark_ai_local_video/[^\s]+\.mp4)", log)
         paths = list(dict.fromkeys(paths))
         decode_ok = "LOCAL_VIDEO_STAGE: decode_verification_completed" in log
         existing_path = None
