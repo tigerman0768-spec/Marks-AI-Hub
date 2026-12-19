@@ -85,6 +85,16 @@ jobs:
           echo "Analyzer error rows: $(wc -l < ../report/analyzer_errors.txt)"
           echo "Parser error rows: $(wc -l < ../report/parser_errors.txt)"
           cat ../report/parser_errors.txt
+      - name: Build original Mark's AI debug APK without placeholder replacement
+        working-directory: app
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ../report/apk
+          flutter build apk --debug 2>&1 | tee ../report/flutter_build_apk.txt
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+          cp build/app/outputs/flutter-apk/app-debug.apk ../report/apk/Mark-AI-original-debug.apk
+          sha256sum ../report/apk/Mark-AI-original-debug.apk | tee ../report/apk/SHA256.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
