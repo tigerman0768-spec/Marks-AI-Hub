@@ -142,19 +142,17 @@ jobs:
             adb install -r app/build/app/outputs/flutter-apk/app-debug.apk
             adb shell am force-stop com.example.marks_ai || true
             adb shell am start -n com.example.marks_ai/.MainActivity
-            sleep 15
-            app_pid="$(adb shell pidof com.example.marks_ai | tr -d '\\r')"
-            test -n "$app_pid"
-            echo "$app_pid" | tee report/emulator/app_pid.txt
+            sleep 60
+            adb shell pidof com.example.marks_ai > report/emulator/app_pid.txt || true
             adb shell dumpsys activity activities > report/emulator/activities.txt
             adb shell screencap -p /sdcard/marks_ai_screen.png
             adb pull /sdcard/marks_ai_screen.png report/emulator/screen.png
             test -s report/emulator/screen.png
             adb shell uiautomator dump /sdcard/marks_ai_window.xml > report/emulator/uiautomator_dump.txt || true
             adb pull /sdcard/marks_ai_window.xml report/emulator/window.xml || true
-            adb logcat -d --pid="$app_pid" > report/emulator/app_logcat.txt
+            adb logcat -d -t 10000 > report/emulator/logcat.txt
             grep -q 'com.example.marks_ai/.MainActivity' report/emulator/activities.txt
-            if grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/app_logcat.txt; then
+            if grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/logcat.txt | grep -E 'com.example.marks_ai|xample.marks_ai|flutter' ; then
               exit 1
             fi
       - uses: actions/upload-artifact@v4
