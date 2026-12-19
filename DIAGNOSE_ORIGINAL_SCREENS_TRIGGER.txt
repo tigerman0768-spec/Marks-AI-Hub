@@ -9,3 +9,5 @@ v2651 focused State-scope repair
 Original source APK build test
 
 Original source debug APK verification retry 2026-12-19T11:12Z
+
+Capture original Android v1 embedding configuration for migration 2026-12-19
