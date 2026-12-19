@@ -13,3 +13,5 @@ Original source debug APK verification retry 2026-12-19T11:12Z
 Capture original Android v1 embedding configuration for migration 2026-12-19
 
 Generate modern Android host before APK compilation 2026-12-19
+
+Original APK install-and-launch emulator smoke test 2026-12-19T15:55Z
