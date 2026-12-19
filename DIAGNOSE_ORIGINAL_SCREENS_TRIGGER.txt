@@ -21,3 +21,5 @@ Permit TCG software CPU emulation for hosted runner smoke test 2026-12-19
 Original app UI hierarchy and screenshot verification 2026-12-19
 
 Repeat original APK UI smoke test on lighter Android emulator image 2026-12-19
+
+Allow longer Flutter startup and capture rendered app UI 2026-12-19
