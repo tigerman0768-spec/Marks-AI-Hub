@@ -85,6 +85,15 @@ jobs:
           echo "Analyzer error rows: $(wc -l < ../report/analyzer_errors.txt)"
           echo "Parser error rows: $(wc -l < ../report/parser_errors.txt)"
           cat ../report/parser_errors.txt
+      - name: Generate modern Android host if the source package has none
+        working-directory: app
+        shell: bash
+        run: |
+          if [ ! -f android/app/src/main/AndroidManifest.xml ]; then
+            flutter create --platforms=android --no-pub .
+          fi
+          test -f android/app/src/main/AndroidManifest.xml
+          test -f android/app/src/main/kotlin/*/*/MainActivity.kt || find android -type f -name MainActivity.kt | grep -q .
       - name: Capture original Android embedding configuration
         working-directory: app
         shell: bash
