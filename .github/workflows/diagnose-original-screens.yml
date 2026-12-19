@@ -147,9 +147,7 @@ jobs:
             adb shell dumpsys activity activities > report/emulator/activities.txt
             adb logcat -d -t 5000 > report/emulator/logcat.txt
             grep -q 'com.example.marks_ai/.MainActivity' report/emulator/activities.txt
-            if grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/logcat.txt; then
-              exit 1
-            fi
+            python3 -c "from pathlib import Path; import sys; log=Path('report/emulator/logcat.txt').read_text(errors='replace'); sys.exit(1 if ('FATAL EXCEPTION' in log or 'Fatal signal' in log) else 0)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
