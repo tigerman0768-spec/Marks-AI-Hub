@@ -85,6 +85,28 @@ jobs:
           echo "Analyzer error rows: $(wc -l < ../report/analyzer_errors.txt)"
           echo "Parser error rows: $(wc -l < ../report/parser_errors.txt)"
           cat ../report/parser_errors.txt
+      - name: Capture original Android embedding configuration
+        working-directory: app
+        shell: bash
+        run: |
+          {
+            echo "=== Android manifests ==="
+            find android -name AndroidManifest.xml -print
+            while IFS= read -r file; do
+              echo "--- $file ---"
+              sed -n '1,240p' "$file"
+            done < <(find android -name AndroidManifest.xml -print)
+            echo "=== Android launch activities ==="
+            find android -type f \( -name 'MainActivity.kt' -o -name 'MainActivity.java' \) -print
+            while IFS= read -r file; do
+              echo "--- $file ---"
+              sed -n '1,240p' "$file"
+            done < <(find android -type f \( -name 'MainActivity.kt' -o -name 'MainActivity.java' \))
+            echo "=== Android Gradle files ==="
+            for file in android/app/build.gradle android/app/build.gradle.kts android/build.gradle android/settings.gradle android/settings.gradle.kts; do
+              if [ -f "$file" ]; then echo "--- $file ---"; sed -n '1,220p' "$file"; fi
+            done
+          } | tee ../report/android_embedding_diagnostics.txt
       - name: Build original Mark's AI debug APK without placeholder replacement
         working-directory: app
         shell: bash
