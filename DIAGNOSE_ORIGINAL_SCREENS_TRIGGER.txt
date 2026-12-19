@@ -3,3 +3,5 @@ Run v2648 syntax repairs against the untouched original screens.
 v2649 2026-12-18T21:10:00.677Z
 
 v2650 repair 2026-12-19T08:36:00.673Z
+
+v2651 focused State-scope repair
