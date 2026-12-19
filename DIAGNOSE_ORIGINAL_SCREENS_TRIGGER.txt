@@ -15,3 +15,5 @@ Capture original Android v1 embedding configuration for migration 2026-12-19
 Generate modern Android host before APK compilation 2026-12-19
 
 Original APK install-and-launch emulator smoke test 2026-12-19T15:55Z
+
+Permit TCG software CPU emulation for hosted runner smoke test 2026-12-19
