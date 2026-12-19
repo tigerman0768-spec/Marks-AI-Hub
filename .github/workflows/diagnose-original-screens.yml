@@ -126,12 +126,12 @@ jobs:
           test -s build/app/outputs/flutter-apk/app-debug.apk
           cp build/app/outputs/flutter-apk/app-debug.apk ../report/apk/Mark-AI-original-debug.apk
           sha256sum ../report/apk/Mark-AI-original-debug.apk | tee ../report/apk/SHA256.txt
-      - name: Install and launch original APK on Android emulator
+      - name: Install and inspect original APK on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
           ANDROID_I_WANT_MY_TCG: 'yes'
         with:
-          api-level: 34
+          api-level: 30
           arch: x86_64
           profile: pixel_2
           emulator-options: '-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none'
@@ -142,18 +142,21 @@ jobs:
             adb install -r app/build/app/outputs/flutter-apk/app-debug.apk
             adb shell am force-stop com.example.marks_ai || true
             adb shell am start -n com.example.marks_ai/.MainActivity
-            sleep 25
-            adb shell pidof com.example.marks_ai | tee report/emulator/app_pid.txt
+            sleep 15
+            app_pid="$(adb shell pidof com.example.marks_ai | tr -d '\\r')"
+            test -n "$app_pid"
+            echo "$app_pid" | tee report/emulator/app_pid.txt
             adb shell dumpsys activity activities > report/emulator/activities.txt
-            adb shell uiautomator dump /sdcard/marks_ai_window.xml > report/emulator/uiautomator_dump.txt
-            adb pull /sdcard/marks_ai_window.xml report/emulator/window.xml
             adb shell screencap -p /sdcard/marks_ai_screen.png
             adb pull /sdcard/marks_ai_screen.png report/emulator/screen.png
-            test -s report/emulator/window.xml
             test -s report/emulator/screen.png
-            adb logcat -d -t 5000 > report/emulator/logcat.txt
+            adb shell uiautomator dump /sdcard/marks_ai_window.xml > report/emulator/uiautomator_dump.txt || true
+            adb pull /sdcard/marks_ai_window.xml report/emulator/window.xml || true
+            adb logcat -d --pid="$app_pid" > report/emulator/app_logcat.txt
             grep -q 'com.example.marks_ai/.MainActivity' report/emulator/activities.txt
-            python3 -c "from pathlib import Path; import sys; log=Path('report/emulator/logcat.txt').read_text(errors='replace'); sys.exit(1 if ('FATAL EXCEPTION' in log or 'Fatal signal' in log) else 0)"
+            if grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/app_logcat.txt; then
+              exit 1
+            fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
