@@ -19,3 +19,5 @@ Original APK install-and-launch emulator smoke test 2026-12-19T15:55Z
 Permit TCG software CPU emulation for hosted runner smoke test 2026-12-19
 
 Original app UI hierarchy and screenshot verification 2026-12-19
+
+Repeat original APK UI smoke test on lighter Android emulator image 2026-12-19
