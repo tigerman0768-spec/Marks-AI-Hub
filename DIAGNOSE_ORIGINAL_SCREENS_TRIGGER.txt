@@ -26,3 +26,4 @@ Allow longer Flutter startup and capture rendered app UI 2026-12-19
 
 Retry emulator inspection with Android 9 image and robust fatal-error capture 2026-12-20
 Verify branded Android application ID com.markai.marks_ai 2026-12-20
+Test Create Film navigation from the verified home screen 2026-12-20
