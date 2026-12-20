@@ -40,3 +40,5 @@ Run original screenplay generation test using the verified Film Creator screen c
 Retry screenplay generation without Android Back key, which exited the form.
 
 Capture the extracted original film creator and screenplay Dart source to inspect why Generate Screenplay does not navigate.
+
+Retry source capture after fixing find command shell syntax.
