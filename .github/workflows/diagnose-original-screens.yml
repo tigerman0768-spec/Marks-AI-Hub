@@ -153,7 +153,7 @@ jobs:
             adb logcat -d -t 10000 > report/emulator/logcat.txt
             grep -q 'com.markai.marks_ai/.MainActivity' report/emulator/activities.txt
             # Exercise the visible Create Film card and capture the next original screen.
-            adb shell input tap 450 565
+            adb shell input tap 540 680
             sleep 8
             adb shell dumpsys activity activities > report/emulator/create_film_activities.txt
             adb shell screencap -p /sdcard/marks_ai_create_film.png
