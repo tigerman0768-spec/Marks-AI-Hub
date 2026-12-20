@@ -152,28 +152,21 @@ jobs:
             adb pull /sdcard/marks_ai_window.xml report/emulator/window.xml || true
             adb logcat -d -t 10000 > report/emulator/logcat.txt
             grep -q 'com.markai.marks_ai/.MainActivity' report/emulator/activities.txt
-            # Exercise the visible Create Film card and capture the next original screen.
-            adb shell input tap 540 565
-            sleep 5
+            # Clear a launcher/system-UI ANR prompt if the API-28 emulator shows one.
+            adb shell uiautomator dump /sdcard/pre_tap.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/pre_tap.xml report/emulator/pre_tap_window.xml >/dev/null 2>&1 || true
+            if grep -q 'android:id/aerr_wait' report/emulator/pre_tap_window.xml 2>/dev/null; then
+              adb shell input tap 540 1060
+              sleep 15
+            fi
+            # Create Film card is centred around x=540,y=680 on the 1080x1920 emulator.
+            adb shell input tap 540 680
+            sleep 12
+            adb shell dumpsys activity activities > report/emulator/create_film_activities.txt
             adb shell uiautomator dump /sdcard/marks_ai_create_film.xml > report/emulator/create_film_uiautomator.txt || true
             adb pull /sdcard/marks_ai_create_film.xml report/emulator/create_film_window.xml || true
             adb shell screencap -p /sdcard/marks_ai_create_film.png
             adb pull /sdcard/marks_ai_create_film.png report/emulator/create_film_screen.png
-            # Fill the original Film Creator title and synopsis fields with a harmless test project.
-            adb shell input tap 540 590
-            adb shell input text 'Forest%swalk%stest'
-            adb shell input tap 540 850
-            adb shell input text 'A%swalker%senjoys%sa%speaceful%swalk%sthrough%sa%sgreen%sforest.'
-            adb shell input keyevent 4
-            sleep 2
-            # The original top-bar Generate Screenplay action is at the right side of the app bar.
-            adb shell input tap 820 135
-            sleep 12
-            adb shell dumpsys activity activities > report/emulator/screenplay_activities.txt
-            adb shell uiautomator dump /sdcard/marks_ai_screenplay.xml > report/emulator/screenplay_uiautomator.txt || true
-            adb pull /sdcard/marks_ai_screenplay.xml report/emulator/screenplay_window.xml || true
-            adb shell screencap -p /sdcard/marks_ai_screenplay.png
-            adb pull /sdcard/marks_ai_screenplay.png report/emulator/screenplay_screen.png
             grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/logcat.txt | grep -E 'com.markai.marks_ai|xample.marks_ai|flutter' > report/emulator/app_fatal_errors.txt || true
             echo "Captured app fatal-error scan; inspect app_fatal_errors.txt."
       - uses: actions/upload-artifact@v4
