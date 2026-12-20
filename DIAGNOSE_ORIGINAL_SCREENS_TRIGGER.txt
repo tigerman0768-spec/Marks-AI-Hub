@@ -32,3 +32,5 @@ Retry Create Film navigation with corrected tap coordinates.
 Test Film Creator fields and Generate Screenplay action on emulator.
 
 Repeat Create Film tap after clearing emulator System UI warning; capture real form screen.
+
+Retry after fixing shell conditional syntax in emulator test.
