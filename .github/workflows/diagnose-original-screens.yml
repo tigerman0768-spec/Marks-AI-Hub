@@ -49,7 +49,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p report/film_source
-          find app/lib -type f \\( -iname '*film*creator*' -o -iname '*screenplay*' -o -iname '*film*project*' \\) -print | tee report/film_source/matching_files.txt
+          find app/lib -type f | grep -Ei 'film_creator|screenplay|film_project' | tee report/film_source/matching_files.txt || true
           while IFS= read -r file; do
             [ -f "$file" ] || continue
             rel="${file#app/}"
