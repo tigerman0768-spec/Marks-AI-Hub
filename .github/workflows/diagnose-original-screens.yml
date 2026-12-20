@@ -170,9 +170,9 @@ jobs:
             sleep 2
             adb shell input tap 540 850
             adb shell input text 'A%swalker%senjoys%sa%speaceful%swalk%sthrough%sa%sgreen%swild%sworld.'
-            adb shell input keyevent 4
             sleep 3
-            # Trigger the real Generate Screenplay action from the original app bar.
+            # Do not send Android Back: that exits the Film Creator on this emulator.
+            # Tap the Generate Screenplay button using its verified accessibility bounds [562,74][1080,200].
             adb shell input tap 820 137
             sleep 20
             adb shell dumpsys activity activities > report/emulator/screenplay_activities.txt
