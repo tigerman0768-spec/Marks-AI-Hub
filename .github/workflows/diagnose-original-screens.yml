@@ -155,10 +155,7 @@ jobs:
             # Clear a launcher/system-UI ANR prompt if the API-28 emulator shows one.
             adb shell uiautomator dump /sdcard/pre_tap.xml >/dev/null 2>&1 || true
             adb pull /sdcard/pre_tap.xml report/emulator/pre_tap_window.xml >/dev/null 2>&1 || true
-            if grep -q 'android:id/aerr_wait' report/emulator/pre_tap_window.xml 2>/dev/null; then
-              adb shell input tap 540 1060
-              sleep 15
-            fi
+            grep -q 'android:id/aerr_wait' report/emulator/pre_tap_window.xml 2>/dev/null && adb shell input tap 540 1060 && sleep 15 || true
             # Create Film card is centred around x=540,y=680 on the 1080x1920 emulator.
             adb shell input tap 540 680
             sleep 12
