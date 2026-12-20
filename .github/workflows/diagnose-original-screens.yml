@@ -45,6 +45,18 @@ jobs:
         run: python3 tools/v2650_repair_original_analyzer_errors.py
       - name: Fix final original State class scope
         run: python3 tools/v2651_fix_production_plan_state_scope.py
+      - name: Preserve original film workflow source for inspection
+        shell: bash
+        run: |
+          mkdir -p report/film_source
+          find app/lib -type f \\( -iname '*film*creator*' -o -iname '*screenplay*' -o -iname '*film*project*' \\) -print | tee report/film_source/matching_files.txt
+          while IFS= read -r file; do
+            [ -f "$file" ] || continue
+            rel="${file#app/}"
+            mkdir -p "report/film_source/$(dirname "$rel")"
+            cp "$file" "report/film_source/$rel"
+          done < report/film_source/matching_files.txt
+          grep -RniE 'Generate Screenplay|_generateScreenplay|onPressed:.*generate|Future<void> _generate' app/lib > report/film_source/generation_handlers.txt || true
       - name: Resolve original Flutter dependencies
         working-directory: app
         run: flutter pub get
