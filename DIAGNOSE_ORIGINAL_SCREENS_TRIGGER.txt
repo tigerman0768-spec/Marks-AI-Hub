@@ -28,3 +28,5 @@ Retry emulator inspection with Android 9 image and robust fatal-error capture 20
 Verify branded Android application ID com.markai.marks_ai 2026-12-20
 Test Create Film navigation from the verified home screen 2026-12-20
 Retry Create Film navigation with corrected tap coordinates.
+
+Test Film Creator fields and Generate Screenplay action on emulator.
