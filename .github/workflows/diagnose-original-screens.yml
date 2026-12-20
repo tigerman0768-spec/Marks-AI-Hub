@@ -90,7 +90,7 @@ jobs:
         shell: bash
         run: |
           if [ ! -f android/app/src/main/AndroidManifest.xml ]; then
-            flutter create --platforms=android --no-pub .
+            flutter create --org com.markai --project-name marks_ai --platforms=android --no-pub .
           fi
           test -f android/app/src/main/AndroidManifest.xml
           test -f android/app/src/main/kotlin/*/*/MainActivity.kt || find android -type f -name MainActivity.kt | grep -q .
@@ -140,10 +140,10 @@ jobs:
             set -euo pipefail
             mkdir -p report/emulator
             adb install -r app/build/app/outputs/flutter-apk/app-debug.apk
-            adb shell am force-stop com.example.marks_ai || true
-            adb shell am start -n com.example.marks_ai/.MainActivity
+            adb shell am force-stop com.markai.marks_ai || true
+            adb shell am start -n com.markai.marks_ai/.MainActivity
             sleep 60
-            adb shell pidof com.example.marks_ai > report/emulator/app_pid.txt || true
+            adb shell pidof com.markai.marks_ai > report/emulator/app_pid.txt || true
             adb shell dumpsys activity activities > report/emulator/activities.txt
             adb shell screencap -p /sdcard/marks_ai_screen.png
             adb pull /sdcard/marks_ai_screen.png report/emulator/screen.png
@@ -151,8 +151,8 @@ jobs:
             adb shell uiautomator dump /sdcard/marks_ai_window.xml > report/emulator/uiautomator_dump.txt || true
             adb pull /sdcard/marks_ai_window.xml report/emulator/window.xml || true
             adb logcat -d -t 10000 > report/emulator/logcat.txt
-            grep -q 'com.example.marks_ai/.MainActivity' report/emulator/activities.txt
-            grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/logcat.txt | grep -E 'com.example.marks_ai|xample.marks_ai|flutter' > report/emulator/app_fatal_errors.txt || true
+            grep -q 'com.markai.marks_ai/.MainActivity' report/emulator/activities.txt
+            grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/logcat.txt | grep -E 'com.markai.marks_ai|xample.marks_ai|flutter' > report/emulator/app_fatal_errors.txt || true
             echo "Captured app fatal-error scan; inspect app_fatal_errors.txt."
       - uses: actions/upload-artifact@v4
         if: always()
