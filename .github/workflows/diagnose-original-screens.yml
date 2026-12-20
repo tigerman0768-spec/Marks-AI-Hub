@@ -152,6 +152,14 @@ jobs:
             adb pull /sdcard/marks_ai_window.xml report/emulator/window.xml || true
             adb logcat -d -t 10000 > report/emulator/logcat.txt
             grep -q 'com.markai.marks_ai/.MainActivity' report/emulator/activities.txt
+            # Exercise the visible Create Film card and capture the next original screen.
+            adb shell input tap 450 565
+            sleep 8
+            adb shell dumpsys activity activities > report/emulator/create_film_activities.txt
+            adb shell screencap -p /sdcard/marks_ai_create_film.png
+            adb pull /sdcard/marks_ai_create_film.png report/emulator/create_film_screen.png
+            adb shell uiautomator dump /sdcard/marks_ai_create_film.xml > report/emulator/create_film_uiautomator.txt || true
+            adb pull /sdcard/marks_ai_create_film.xml report/emulator/create_film_window.xml || true
             grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/logcat.txt | grep -E 'com.markai.marks_ai|xample.marks_ai|flutter' > report/emulator/app_fatal_errors.txt || true
             echo "Captured app fatal-error scan; inspect app_fatal_errors.txt."
       - uses: actions/upload-artifact@v4
