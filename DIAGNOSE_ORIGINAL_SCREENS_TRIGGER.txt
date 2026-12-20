@@ -34,3 +34,5 @@ Test Film Creator fields and Generate Screenplay action on emulator.
 Repeat Create Film tap after clearing emulator System UI warning; capture real form screen.
 
 Retry after fixing shell conditional syntax in emulator test.
+
+Run original screenplay generation test using the verified Film Creator screen coordinates.
