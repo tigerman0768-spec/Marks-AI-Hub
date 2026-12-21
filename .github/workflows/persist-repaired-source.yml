@@ -1,0 +1,85 @@
+name: Persist repaired Mark's AI source
+
+on:
+  push:
+    branches:
+      - offline-model-packs-v2641
+    paths:
+      - '.github/workflows/persist-repaired-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  repair-and-persist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: offline-model-packs-v2641
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          cache: true
+      - name: Extract original source and apply the validated repair sequence
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app
+          mkdir app
+          unzip -q Mark_s_AI_v2590_BUILD_FIX_2.zip -d app
+          python3 tools/v2645_restore_original_screens.py
+          python3 tools/v2646_repair_original_screen_syntax.py
+          python3 tools/v2646_repair_project_screen_syntax.py
+          python3 tools/v2647_repair_remaining_widget_closures.py
+          python3 tools/v2648_repair_remaining_original_screens.py
+          python3 tools/v2649_repair_original_screens.py
+          python3 tools/v2650_repair_original_analyzer_errors.py
+          python3 tools/v2651_fix_production_plan_state_scope.py
+          python3 tools/v2652_local_project_persistence.py
+      - name: Analyze and build the repaired source
+        working-directory: app
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter pub get
+          dart analyze --format machine lib > ../dart-analyze.txt
+          flutter build apk --debug
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+      - name: Package complete patched Flutter source
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f Mark_s_AI_v2653_PATCHED_SOURCE.zip
+          cd app
+          zip -qr ../Mark_s_AI_v2653_PATCHED_SOURCE.zip . -x '.dart_tool/*' 'build/*' '.git/*'
+          cd ..
+          test -s Mark_s_AI_v2653_PATCHED_SOURCE.zip
+          sha256sum Mark_s_AI_v2653_PATCHED_SOURCE.zip > Mark_s_AI_v2653_PATCHED_SOURCE.sha256
+      - name: Commit the patched source archive to the branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Mark_s_AI_v2653_PATCHED_SOURCE.zip Mark_s_AI_v2653_PATCHED_SOURCE.sha256
+          if git diff --cached --quiet; then
+            echo "Patched source archive is already current."
+          else
+            git commit -m "Persist Mark's AI v2653 repaired Flutter source"
+            git push origin HEAD:offline-model-packs-v2641
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marks-ai-v2653-patched-source-and-build
+          path: |
+            Mark_s_AI_v2653_PATCHED_SOURCE.zip
+            Mark_s_AI_v2653_PATCHED_SOURCE.sha256
+            dart-analyze.txt
+            app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: warn
