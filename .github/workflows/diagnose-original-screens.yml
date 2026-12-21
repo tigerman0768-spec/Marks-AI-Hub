@@ -57,6 +57,18 @@ jobs:
             cp "$file" "report/film_source/$rel"
           done < report/film_source/matching_files.txt
           grep -RniE 'Generate Screenplay|_generateScreenplay|onPressed:.*generate|Future<void> _generate' app/lib > report/film_source/generation_handlers.txt || true
+      - name: Capture local persistence dependency evidence
+        working-directory: app
+        shell: bash
+        run: |
+          mkdir -p ../report/film_source
+          cp pubspec.yaml ../report/film_source/pubspec.yaml
+          grep -nEi 'path_provider|shared_preferences|sqflite|isar|hive|drift' pubspec.yaml > ../report/film_source/persistence_dependencies.txt || true
+          echo "=== persistence dependencies ==="
+          cat ../report/film_source/persistence_dependencies.txt
+          echo "=== project source imports ==="
+          grep -RniE "package:(path_provider|shared_preferences|sqflite|isar|hive|drift)/" lib > ../report/film_source/persistence_imports.txt || true
+          cat ../report/film_source/persistence_imports.txt
       - name: Resolve original Flutter dependencies
         working-directory: app
         run: flutter pub get
