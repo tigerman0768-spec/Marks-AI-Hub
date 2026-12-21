@@ -196,6 +196,6 @@ for path in (creator, projects):
 
 for path in (project, creator, projects):
     data = path.read_text()
-    if '10.0.2.2:3000' in data or re.search(r'http\\.(?:get|post|put|delete)\\s*\\(', data):
+    if '10.0.2.2:3000' in data or any(token in data for token in ('http.get(', 'http.post(', 'http.put(', 'http.delete(')):
         raise SystemExit(f"Server dependency remains in {path}: " + ", ".join(x for x in ["10.0.2.2:3000","http.get(","http.post(","http.put(","http.delete("] if x in data))
 print("Patched local JSON persistence in the original project model and screens.")
