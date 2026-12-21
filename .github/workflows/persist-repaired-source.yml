@@ -45,7 +45,17 @@ jobs:
         run: |
           set -euo pipefail
           flutter pub get
+          set +e
           dart analyze --format machine lib > ../dart-analyze.txt
+          analyze_exit=$?
+          set -e
+          error_count=$(grep -c '^ERROR|' ../dart-analyze.txt || true)
+          echo "dart_analyze_exit=$analyze_exit" > ../dart-analyze-summary.txt
+          echo "dart_error_count=$error_count" >> ../dart-analyze-summary.txt
+          if [ "$error_count" -gt 0 ]; then
+            echo "Dart analysis found actual errors; stopping before APK build."
+            exit 1
+          fi
           flutter build apk --debug
           test -s build/app/outputs/flutter-apk/app-debug.apk
       - name: Package complete patched Flutter source
@@ -81,5 +91,6 @@ jobs:
             Mark_s_AI_v2653_PATCHED_SOURCE.zip
             Mark_s_AI_v2653_PATCHED_SOURCE.sha256
             dart-analyze.txt
+            dart-analyze-summary.txt
             app/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: warn
