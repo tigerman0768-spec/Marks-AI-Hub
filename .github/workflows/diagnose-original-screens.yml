@@ -72,9 +72,18 @@ jobs:
           echo "=== project source imports ==="
           grep -RniE "package:(path_provider|shared_preferences|sqflite|isar|hive|drift)/" lib > ../report/film_source/persistence_imports.txt || true
           cat ../report/film_source/persistence_imports.txt
+      - name: Install film project persistence regression test
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/test
+          cp tests/film_creator_project_persistence_test.dart app/test/film_creator_project_persistence_test.dart
       - name: Resolve original Flutter dependencies
         working-directory: app
         run: flutter pub get
+      - name: Test local film project persistence
+        working-directory: app
+        run: flutter test test/film_creator_project_persistence_test.dart
       - name: Analyze original screens without rewriting them
         working-directory: app
         shell: bash
