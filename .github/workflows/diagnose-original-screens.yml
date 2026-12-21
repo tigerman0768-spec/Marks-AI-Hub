@@ -45,6 +45,8 @@ jobs:
         run: python3 tools/v2650_repair_original_analyzer_errors.py
       - name: Fix final original State class scope
         run: python3 tools/v2651_fix_production_plan_state_scope.py
+      - name: Apply local project persistence without replacing screens
+        run: python3 tools/v2652_local_project_persistence.py
       - name: Preserve original film workflow source for inspection
         shell: bash
         run: |
