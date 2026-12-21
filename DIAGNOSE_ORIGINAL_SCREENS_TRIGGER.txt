@@ -50,3 +50,5 @@ V2652 retry corrected local project persistence patch
 Retry after fixing v2652 regex escaping; patch commit 74d7bf1139051c587617bed7ad8639d9c526adbf.
 
 Retry v2652 cleanup after removing stale emulator host literal.
+
+Persist repaired source workflow trigger: cbbc0115063d71ab24a04198ce9abab2679edb8e
