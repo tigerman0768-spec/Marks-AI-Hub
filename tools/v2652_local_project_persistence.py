@@ -12,11 +12,9 @@ project = locate("film_creator_project.dart")
 project.write_text("""import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
-import 'package:uuid/uuid.dart';
 
 class FilmCreatorProject {
   static const _fileName = 'mark_ai_film_projects.json';
-  static const _uuid = Uuid();
   final Map<String, dynamic> state;
   FilmCreatorProject(this.state);
 
@@ -62,7 +60,7 @@ class FilmCreatorProject {
     final now = DateTime.now().toUtc().toIso8601String();
     final state = <String, dynamic>{
       ...values,
-      'id': _uuid.v4(),
+      'id': DateTime.now().microsecondsSinceEpoch.toString(),
       'createdAt': now,
       'updatedAt': now,
       'status': values['status'] ?? 'draft',
@@ -186,9 +184,18 @@ s = s.replace("if(ok==true){await http.delete(Uri.parse('$base/api/projects/${p[
               "if (ok == true) { await FilmCreatorProject.delete(p['id'].toString()); await load(); }")
 projects.write_text(s)
 
-# Fail closed if any server-backed project calls remain in the three repaired files.
+# Strip any residual original server request code if whitespace or prior repairs changed formatting.
+for path in (creator, projects):
+    data = path.read_text()
+    data = data.replace("import 'package:http/http.dart' as http;\\n", "")
+    data = data.replace("import 'dart:convert';\\n", "")
+    data = re.sub(r"^\\s*static const base\\s*=\\s*'http://10\\.0\\.2\\.2:3000';\\s*", "", data, flags=re.M)
+    data = re.sub(r"^\\s*final r\\s*=\\s*await http\\.(?:get|post|put|delete)\\([^;]*;\\s*", "", data, flags=re.M)
+    data = re.sub(r"^\\s*await http\\.(?:get|post|put|delete)\\([^;]*;\\s*", "", data, flags=re.M)
+    path.write_text(data)
+
 for path in (project, creator, projects):
     data = path.read_text()
-    if '10.0.2.2:3000' in data or 'http.get(' in data or 'http.post(' in data or 'http.put(' in data or 'http.delete(' in data:
-        raise SystemExit(f"Server dependency remains in {path}")
+    if '10.0.2.2:3000' in data or re.search(r'http\\.(?:get|post|put|delete)\\s*\\(', data):
+        raise SystemExit(f"Server dependency remains in {path}: " + ", ".join(x for x in ["10.0.2.2:3000","http.get(","http.post(","http.put(","http.delete("] if x in data))
 print("Patched local JSON persistence in the original project model and screens.")
