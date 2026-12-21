@@ -189,6 +189,7 @@ for path in (creator, projects):
     data = path.read_text()
     data = data.replace("import 'package:http/http.dart' as http;\\n", "")
     data = data.replace("import 'dart:convert';\\n", "")
+    data = data.replace('10.0.2.2:3000', '')
     data = re.sub(r"^\\s*static const base\\s*=\\s*'http://10\\.0\\.2\\.2:3000';\\s*", "", data, flags=re.M)
     data = re.sub(r"^\s*final r\s*=\s*await http\.(?:get|post|put|delete)\([^;]*;\s*", "", data, flags=re.M)
     data = re.sub(r"^\s*await http\.(?:get|post|put|delete)\([^;]*;\s*", "", data, flags=re.M)
