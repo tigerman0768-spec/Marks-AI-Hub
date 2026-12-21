@@ -60,3 +60,5 @@ Persistence regression test workflow commit: 952ed3e44473590e401c7d09ad5a0d99e2e
 Retry source archive commit after concurrency fix: af6f47f66e81203d77075ce5c49e0ca97468e1a9
 
 Commit source before Gradle build: fbb7b8d6a07fe05797ea172dd72e38380791f18f
+
+Avoid binary rebase conflict fix: 52755aeb2fdfabd5624616334fcbd39416bc192b
