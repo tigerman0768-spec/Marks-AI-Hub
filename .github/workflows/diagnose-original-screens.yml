@@ -15,7 +15,7 @@ permissions:
 jobs:
   diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -153,6 +153,24 @@ jobs:
           test -s build/app/outputs/flutter-apk/app-debug.apk
           cp build/app/outputs/flutter-apk/app-debug.apk ../report/apk/Mark-AI-original-debug.apk
           sha256sum ../report/apk/Mark-AI-original-debug.apk | tee ../report/apk/SHA256.txt
+      - name: Package and commit the repaired source archive
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f Mark_s_AI_v2653_PATCHED_SOURCE.zip Mark_s_AI_v2653_PATCHED_SOURCE.sha256
+          cd app
+          zip -qr ../Mark_s_AI_v2653_PATCHED_SOURCE.zip . -x '.dart_tool/*' 'build/*' '.git/*'
+          cd ..
+          test -s Mark_s_AI_v2653_PATCHED_SOURCE.zip
+          sha256sum Mark_s_AI_v2653_PATCHED_SOURCE.zip > Mark_s_AI_v2653_PATCHED_SOURCE.sha256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Mark_s_AI_v2653_PATCHED_SOURCE.zip Mark_s_AI_v2653_PATCHED_SOURCE.sha256
+          if ! git diff --cached --quiet; then
+            git commit -m "Persist Mark's AI v2653 repaired Flutter source"
+            git push origin HEAD:offline-model-packs-v2641
+          fi
       - name: Install and inspect original APK on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -210,24 +228,6 @@ jobs:
             adb logcat -d -t 12000 > report/emulator/screenplay_logcat.txt
             grep -E 'FATAL EXCEPTION|Fatal signal' report/emulator/logcat.txt | grep -E 'com.markai.marks_ai|xample.marks_ai|flutter' > report/emulator/app_fatal_errors.txt || true
             echo "Captured app fatal-error scan; inspect app_fatal_errors.txt."
-      - name: Package and commit the repaired source archive
-        if: success()
-        shell: bash
-        run: |
-          set -euo pipefail
-          rm -f Mark_s_AI_v2653_PATCHED_SOURCE.zip Mark_s_AI_v2653_PATCHED_SOURCE.sha256
-          cd app
-          zip -qr ../Mark_s_AI_v2653_PATCHED_SOURCE.zip . -x '.dart_tool/*' 'build/*' '.git/*'
-          cd ..
-          test -s Mark_s_AI_v2653_PATCHED_SOURCE.zip
-          sha256sum Mark_s_AI_v2653_PATCHED_SOURCE.zip > Mark_s_AI_v2653_PATCHED_SOURCE.sha256
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Mark_s_AI_v2653_PATCHED_SOURCE.zip Mark_s_AI_v2653_PATCHED_SOURCE.sha256
-          if ! git diff --cached --quiet; then
-            git commit -m "Persist Mark's AI v2653 repaired Flutter source"
-            git push origin HEAD:offline-model-packs-v2641
-          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
