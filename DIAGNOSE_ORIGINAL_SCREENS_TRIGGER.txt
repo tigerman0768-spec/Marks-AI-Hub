@@ -52,3 +52,5 @@ Retry after fixing v2652 regex escaping; patch commit 74d7bf1139051c587617bed7ad
 Retry v2652 cleanup after removing stale emulator host literal.
 
 Persist repaired source workflow trigger: cbbc0115063d71ab24a04198ce9abab2679edb8e
+
+Commit source before emulator timeout fix: a6c92a32416606e4bbce8a24de841efacff5ba80
