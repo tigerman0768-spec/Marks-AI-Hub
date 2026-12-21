@@ -178,6 +178,8 @@ jobs:
           git add Mark_s_AI_v2653_PATCHED_SOURCE.zip Mark_s_AI_v2653_PATCHED_SOURCE.sha256
           if ! git diff --cached --quiet; then
             git commit -m "Persist Mark's AI v2653 repaired Flutter source"
+            git fetch origin offline-model-packs-v2641
+            git rebase origin/offline-model-packs-v2641
             git push origin HEAD:offline-model-packs-v2641
           fi
       - name: Install and inspect original APK on Android emulator
