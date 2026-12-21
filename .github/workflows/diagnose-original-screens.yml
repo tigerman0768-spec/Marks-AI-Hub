@@ -152,16 +152,6 @@ jobs:
               if [ -f "$file" ]; then echo "--- $file ---"; sed -n '1,220p' "$file"; fi
             done
           } | tee ../report/android_embedding_diagnostics.txt
-      - name: Build original Mark's AI debug APK without placeholder replacement
-        working-directory: app
-        shell: bash
-        run: |
-          set -o pipefail
-          mkdir -p ../report/apk
-          flutter build apk --debug 2>&1 | tee ../report/flutter_build_apk.txt
-          test -s build/app/outputs/flutter-apk/app-debug.apk
-          cp build/app/outputs/flutter-apk/app-debug.apk ../report/apk/Mark-AI-original-debug.apk
-          sha256sum ../report/apk/Mark-AI-original-debug.apk | tee ../report/apk/SHA256.txt
       - name: Package and commit the repaired source archive
         if: success()
         shell: bash
@@ -182,6 +172,16 @@ jobs:
             git rebase origin/offline-model-packs-v2641
             git push origin HEAD:offline-model-packs-v2641
           fi
+      - name: Build original Mark's AI debug APK without placeholder replacement
+        working-directory: app
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ../report/apk
+          flutter build apk --debug 2>&1 | tee ../report/flutter_build_apk.txt
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+          cp build/app/outputs/flutter-apk/app-debug.apk ../report/apk/Mark-AI-original-debug.apk
+          sha256sum ../report/apk/Mark-AI-original-debug.apk | tee ../report/apk/SHA256.txt
       - name: Install and inspect original APK on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
