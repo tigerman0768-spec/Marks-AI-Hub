@@ -10,7 +10,7 @@ ANDROID = APP / "android"
 if not (LIB / "main.dart").is_file():
     raise SystemExit("Flutter app/lib/main.dart is missing")
 
-candidates = list((ANDROID / "app" / "src" / "main").rglob("MainActivity.kt")) + list((ANDROID / "app" / "src" / "main").rglob("MainActivity.java"))
+candidates = list(APP.rglob("MainActivity.kt")) + list(APP.rglob("MainActivity.java"))
 if len(candidates) != 1:
     raise SystemExit(f"Expected exactly one Android MainActivity source; found {len(candidates)}")
 main = candidates[0]
@@ -36,16 +36,16 @@ import java.io.FileInputStream
 import java.security.MessageDigest
 
 /**
- * Local-only model pack diagnostics. This does NOT load or execute model weights.
+ * Local-only model pack diagnostics. This does not load or run a model; it does not execute model weights.
  * Paths are restricted to the app-private files directory.
  */
 object OfflineModelPackBridge {{
     private const val CHANNEL = "marks_ai/offline_models"
 
-    fun register(messenger: BinaryMessenger, context: Context) {{
+    fun register(messenger: BinaryMessenger, appContext: Context) {{
         MethodChannel(messenger, CHANNEL).setMethodCallHandler {{ call, result ->
             when (call.method) {{
-                "getCapabilities" -> result.success(capabilities(context))
+                "getCapabilities" -> result.success(capabilities(appContext))
                 "verifyModelFile" -> {{
                     val relative = call.argument<String>("relativePath")
                     val expected = call.argument<String>("expectedSha256")
@@ -53,7 +53,7 @@ object OfflineModelPackBridge {{
                         result.error("INVALID_ARGUMENT", "relativePath and expectedSha256 are required", null)
                     }} else {{
                         try {{
-                            result.success(verifyFile(context, relative, expected))
+                            result.success(verifyFile(appContext, relative, expected))
                         }} catch (e: Exception) {{
                             result.error("MODEL_VERIFY_FAILED", e.message ?: "Model file verification failed", null)
                         }}
@@ -64,11 +64,11 @@ object OfflineModelPackBridge {{
         }}
     }}
 
-    private fun capabilities(context: Context): Map<String, Any> {{
-        val activity = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+    private fun capabilities(appContext: Context): Map<String, Any> {{
+        val activity = appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         val memory = ActivityManager.MemoryInfo()
         activity.getMemoryInfo(memory)
-        val storage = StatFs(context.filesDir.absolutePath)
+        val storage = StatFs(appContext.filesDir.absolutePath)
         return mapOf(
             "androidApi" to Build.VERSION.SDK_INT,
             "deviceModel" to Build.MODEL.orEmpty(),
@@ -83,9 +83,9 @@ object OfflineModelPackBridge {{
         )
     }}
 
-    private fun verifyFile(context: Context, relativePath: String, expectedSha256: String): Map<String, Any> {{
+    private fun verifyFile(appContext: Context, relativePath: String, expectedSha256: String): Map<String, Any> {{
         require(expectedSha256.matches(Regex("^[a-fA-F0-9]{{64}}$"))) {{ "Expected SHA-256 must contain 64 hexadecimal characters" }}
-        val root = context.filesDir.canonicalFile
+        val root = appContext.filesDir.canonicalFile
         val candidate = File(root, relativePath).canonicalFile
         require(candidate.path.startsWith(root.path + File.separator)) {{ "Model file path escapes app-private storage" }}
         require(candidate.isFile && candidate.canRead()) {{ "Model file is missing or unreadable" }}
@@ -129,11 +129,20 @@ if "OfflineModelPackBridge.register(" not in source:
             raise SystemExit("Could not find end of existing configureFlutterEngine method")
         source = source[:cursor-1] + "\n        " + registration + "\n    " + source[cursor-1:]
     else:
-        pos = source.rfind("}")
-        if pos < 0:
-            raise SystemExit("MainActivity class closing brace not found")
         hook = "\n    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {\n        super.configureFlutterEngine(flutterEngine)\n        " + registration + "\n    }\n"
-        source = source[:pos] + hook + source[pos:]
+        # Flutter's generated minimal Kotlin activity is often an expression-
+        # body-free declaration with no braces: class MainActivity : FlutterActivity()
+        # Turn that exact scaffold into a class body instead of treating the
+        # final ')' as a missing class brace.
+        declaration = re.search(r"(^[ \t]*class\s+MainActivity\s*:\s*FlutterActivity\s*\(\s*\)\s*)$", source, re.M)
+        if declaration:
+            source = source[:declaration.start()] + declaration.group(1) + " {\n" + hook + "}\n" + source[declaration.end():]
+        else:
+            class_start = re.search(r"\bclass\s+MainActivity\b", source)
+            pos = source.rfind("}")
+            if class_start is None or pos < class_start.end():
+                raise SystemExit("MainActivity class body not found; refusing to append bridge outside the class")
+            source = source[:pos] + hook + source[pos:]
     main.write_text(source, encoding="utf-8")
 
 dart = r'''import 'package:flutter/services.dart';

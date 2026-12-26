@@ -1,0 +1,64 @@
+Run v2648 syntax repairs against the untouched original screens.
+
+v2649 2026-12-18T21:10:00.677Z
+
+v2650 repair 2026-12-19T08:36:00.673Z
+
+v2651 focused State-scope repair
+
+Original source APK build test
+
+Original source debug APK verification retry 2026-12-19T11:12Z
+
+Capture original Android v1 embedding configuration for migration 2026-12-19
+
+Generate modern Android host before APK compilation 2026-12-19
+
+Original APK install-and-launch emulator smoke test 2026-12-19T15:55Z
+
+Permit TCG software CPU emulation for hosted runner smoke test 2026-12-19
+
+Original app UI hierarchy and screenshot verification 2026-12-19
+
+Repeat original APK UI smoke test on lighter Android emulator image 2026-12-19
+
+Allow longer Flutter startup and capture rendered app UI 2026-12-19
+
+Retry emulator inspection with Android 9 image and robust fatal-error capture 2026-12-20
+Verify branded Android application ID com.markai.marks_ai 2026-12-20
+Test Create Film navigation from the verified home screen 2026-12-20
+Retry Create Film navigation with corrected tap coordinates.
+
+Test Film Creator fields and Generate Screenplay action on emulator.
+
+Repeat Create Film tap after clearing emulator System UI warning; capture real form screen.
+
+Retry after fixing shell conditional syntax in emulator test.
+
+Run original screenplay generation test using the verified Film Creator screen coordinates.
+
+Retry screenplay generation without Android Back key, which exited the form.
+
+Capture the extracted original film creator and screenplay Dart source to inspect why Generate Screenplay does not navigate.
+
+Retry source capture after fixing find command shell syntax.
+
+Local persistence dependency audit 2026-12-21
+
+V2652 local device project persistence patch and emulator build validation
+V2652 retry corrected local project persistence patch
+Retry after fixing v2652 regex escaping; patch commit 74d7bf1139051c587617bed7ad8639d9c526adbf.
+
+Retry v2652 cleanup after removing stale emulator host literal.
+
+Persist repaired source workflow trigger: cbbc0115063d71ab24a04198ce9abab2679edb8e
+
+Commit source before emulator timeout fix: a6c92a32416606e4bbce8a24de841efacff5ba80
+
+Persistence regression test workflow commit: 952ed3e44473590e401c7d09ad5a0d99e2e223cd
+
+Retry source archive commit after concurrency fix: af6f47f66e81203d77075ce5c49e0ca97468e1a9
+
+Commit source before Gradle build: fbb7b8d6a07fe05797ea172dd72e38380791f18f
+
+Avoid binary rebase conflict fix: 52755aeb2fdfabd5624616334fcbd39416bc192b
