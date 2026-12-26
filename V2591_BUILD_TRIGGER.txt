@@ -35,3 +35,27 @@ Fixed exhaustive LocalFilmStyle switch after repair patches ed13fb93668ba57db199
 
 
 Retry v2604 release APK build after stale workflow run 39176321873; inspect release compile and emulator verification results.
+
+Retry Android scaffold after removing the over-escaped find expression; commit 3f8773a79e2ec7681b4ad572d8cb4d8f1a854be0.
+
+Handle Flutter's generated minimal Kotlin MainActivity declaration without a brace body; commit 6892b20c8a6610e3cdcaff14f6cb7076faa991d3.
+
+Re-trigger after Kotlin bridge patch refinement at 6892b20c8a6610e3cdcaff14f6cb7076faa991d3.
+
+Retry bridge disclaimer regression fix 4e42b801fc9c12f66989afea2065bf804e819058.
+
+NDK 28.2.13676358 install retry checkpoint 2026-12-17.
+
+Fix Kotlin context keyword collision in offline model-pack bridge and importer; rebuild v2604 APK.
+
+Repair v2643/v2644 model-pack context dispatcher compatibility; retry APK build.
+
+Update v2644 inventory regression expectation for renamed appContext parameter.
+
+Fix remaining appContext references in generated offline model bridge and inventory; rebuild v2604 APK 2026-12-17T16:43Z.
+
+Retry Android emulator smoke test with TCG software CPU acceleration enabled on hosted Linux; preserve verified APK build. 2026-12-17T18:31Z.
+
+Fix v2644 inventory dispatcher scope after v2643 Activity conversion; rebuild release APK 2026-12-17T18:32Z.
+
+Retry v2604 build with corrected emulator package ID com.markai.marks_ai; 2026-12-17T21:02Z.
