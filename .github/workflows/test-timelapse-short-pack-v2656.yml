@@ -1,0 +1,37 @@
+name: Mark's AI v2656 Time-Lapse Shorts Pack Tests
+on:
+  push:
+    branches:
+      - offline/v2656-timelapse-short-pack
+    paths:
+      - 'Mark_s_AI_v2653_PATCHED_SOURCE.zip'
+      - 'tools/v2656_add_timelapse_short_pack.py'
+      - '.github/workflows/test-timelapse-short-pack-v2656.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-episode-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Extract current patched Flutter source
+        run: |
+          set -euo pipefail
+          test -s Mark_s_AI_v2653_PATCHED_SOURCE.zip
+          mkdir app
+          unzip -q Mark_s_AI_v2653_PATCHED_SOURCE.zip -d app
+          test -f app/pubspec.yaml
+      - name: Install first time-lapse Shorts episode pack
+        run: python3 tools/v2656_add_timelapse_short_pack.py
+      - name: Format and test
+        working-directory: app
+        run: |
+          set -euo pipefail
+          flutter pub get
+          dart format --output=none --set-exit-if-changed lib/timelapse_shorts_episode.dart test/timelapse_shorts_episode_test.dart
+          flutter test test/timelapse_shorts_episode_test.dart

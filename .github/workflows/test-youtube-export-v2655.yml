@@ -1,0 +1,40 @@
+name: Mark's AI v2655 YouTube Export Profile Tests
+
+on:
+  push:
+    branches:
+      - offline/v2655-youtube-export
+    paths:
+      - 'Mark_s_AI_v2653_PATCHED_SOURCE.zip'
+      - 'tools/v2655_add_youtube_export_profiles.py'
+      - '.github/workflows/test-youtube-export-v2655.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-youtube-profiles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Extract existing Flutter source
+        run: |
+          set -euo pipefail
+          test -s Mark_s_AI_v2653_PATCHED_SOURCE.zip
+          mkdir app
+          unzip -q Mark_s_AI_v2653_PATCHED_SOURCE.zip -d app
+          test -f app/pubspec.yaml
+      - name: Install YouTube profiles and tests
+        run: python3 tools/v2655_add_youtube_export_profiles.py
+      - name: Run Flutter tests
+        working-directory: app
+        run: |
+          set -euo pipefail
+          flutter pub get
+          dart format --output=none --set-exit-if-changed lib/youtube_export_profile.dart test/youtube_export_profile_test.dart
+          flutter test test/youtube_export_profile_test.dart

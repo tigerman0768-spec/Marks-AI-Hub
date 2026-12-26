@@ -1,0 +1,54 @@
+name: Mark's AI v2654 Offline Scene Planner Tests
+
+on:
+  push:
+    branches:
+      - offline/v2654-local-scene-planner
+    paths:
+      - 'Mark_s_AI_v2653_PATCHED_SOURCE.zip'
+      - 'tools/v2654_add_offline_scene_planner.py'
+      - '.github/workflows/test-offline-scene-planner-v2654.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-offline-planner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Extract latest repaired Flutter source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s Mark_s_AI_v2653_PATCHED_SOURCE.zip
+          rm -rf app
+          mkdir app
+          unzip -q Mark_s_AI_v2653_PATCHED_SOURCE.zip -d app
+          test -f app/pubspec.yaml
+          test -f app/lib/main.dart
+      - name: Install offline scene planner and tests
+        run: python3 tools/v2654_add_offline_scene_planner.py
+      - name: Run planner tests
+        working-directory: app
+        run: |
+          set -euo pipefail
+          flutter pub get
+          dart format --output=none --set-exit-if-changed lib/offline_scene_planner.dart test/offline_scene_planner_test.dart
+          flutter test test/offline_scene_planner_test.dart
+      - name: Verify no remote generation dependency in planner
+        working-directory: app
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE 'http://|https://|package:http|Runway|backend' lib/offline_scene_planner.dart; then
+            echo 'Unexpected remote generation dependency found in local planner.'
+            exit 1
+          fi
+          echo 'PASS: offline scene planner contains no remote generation dependency.'
